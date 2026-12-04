@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import NavLinks from './NavLinks';
 
 export default function Header() {

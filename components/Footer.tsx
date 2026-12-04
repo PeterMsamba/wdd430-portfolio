@@ -1,13 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
-export default function Footer() {  
-  const [year, setYear] = useState<number>(2026);
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
+export default function Footer() {
+  const [year] = useState<number>(() => new Date().getFullYear());
 
   return (
     <footer className="bg-gray-800 text-white py-4 mt-12">

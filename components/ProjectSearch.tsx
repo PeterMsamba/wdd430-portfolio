@@ -7,20 +7,20 @@ interface ProjectSearchProps {
   placeholder?: string;
 }
 
-export default function ProjectSearch({
-  placeholder = 'Search projects...',
-}: ProjectSearchProps) {
+interface ProjectSearchInputProps {
+  initialQuery: string;
+  placeholder: string;
+}
+
+function ProjectSearchInput({
+  initialQuery,
+  placeholder,
+}: ProjectSearchInputProps) {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const { replace } = useRouter();
 
-  const initialQuery = searchParams.get('query') ?? '';
   const [term, setTerm] = useState(initialQuery);
-
-  // Keep input in sync if the user navigates with browser Back/Forward buttons
-  useEffect(() => {
-    setTerm(searchParams.get('query') ?? '');
-  }, [searchParams]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -63,5 +63,20 @@ export default function ProjectSearch({
         className="w-full rounded border border-white/20 bg-white/5 px-4 py-2 text-sm text-white placeholder:text-white/50 focus:border-white/50 focus:outline-none"
       />
     </div>
+  );
+}
+
+export default function ProjectSearch({
+  placeholder = 'Search projects...',
+}: ProjectSearchProps) {
+  const searchParams = useSearchParams();
+  const queryFromUrl = searchParams.get('query') ?? '';
+
+  return (
+    <ProjectSearchInput
+      key={queryFromUrl}
+      initialQuery={queryFromUrl}
+      placeholder={placeholder}
+    />
   );
 }
